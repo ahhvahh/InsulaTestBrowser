@@ -1,12 +1,16 @@
-# InsulaTestBrowser
+# thalamus-web-mcp
 
-**Serviço de automação e testes de navegação web com Chromium isolado por sessão em contêineres Podman Rootless.**
+**Gateway inteligente de acesso à Web para LLMs via MCP, integrante do ecossistema A-bioma.**
 
 **Situação:** planejamento arquitetural. Nenhuma implementação de navegador, contêiner, API ou banco foi comprovada neste repositório.
 
 ## Objetivo
 
 Permitir que uma aplicação Go crie, controle e encerre sessões independentes de Chromium para navegar em sites, interagir com elementos de páginas e produzir screenshots. Cada sessão usará um contêiner descartável, um perfil próprio e limites de recursos. A prioridade é segurança e isolamento, não a velocidade de inicialização.
+
+## Visão do produto
+
+O projeto pretende oferecer sessões isoladas, gerenciamento de cookies e autenticação, controle de tráfego, extração estruturada e redução de tokens. A interface MCP e o adaptador Docker são propostas de evolução; Podman Rootless permanece a base arquitetural documentada até revisão formal.
 
 ## Tecnologias e responsabilidades
 
@@ -37,7 +41,7 @@ Contêineres compartilham o kernel Linux. Por isso, o nível de proteção **nã
 
 ## Documentação
 
-Veja a [estrutura documental em revisão — MIL-0001](docs/milestones/mil-0001.md), preparada na branch `docs/estrutura-a-bioma-v2`. Consulte [docs/README.md](docs/README.md) para navegar pelas propostas, especificação funcional e fluxo SDD 2.0. Os documentos anteriores permanecem como base legada. A referência de [configuração centralizada](docs/referencia/REF-001-configuracao.md) e a [interface de inicialização](docs/interfaces/terminal/INTF-TERM-001-inicializacao.md) detalham a descoberta do `config.yaml`.
+Veja a [estrutura documental em revisão — MIL-0001](docs/milestones/mil-0001.md). Consulte [docs/README.md](docs/README.md) para navegar pelas propostas, especificação funcional e fluxo SDD 2.0. Os documentos anteriores permanecem como base legada. A referência de [configuração centralizada](docs/referencia/REF-001-configuracao.md) e a [interface de inicialização](docs/interfaces/terminal/INTF-TERM-001-inicializacao.md) detalham a descoberta do `config.yaml`.
 
 ## Licença
 

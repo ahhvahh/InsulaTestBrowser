@@ -1,7 +1,7 @@
 <!-- A-BIOMA-DOC-STANDARD -->
 <!-- A-BIOMA-DOC-REVISADO -->
 <!-- A-BIOMA-DOC-VERSION {"plugin":"a-bioma-doc-standard","version":"2.0.0"} -->
-# Documentação — InsulaTestBrowser
+# Documentação — thalamus-web-mcp
 
 **Estado do projeto:** propostas arquiteturais e testes com mocks; serviço não implementado. A arquitetura documental 2.0 está organizada para revisão na MIL-0001; a formalização completa dos comportamentos continua pendente.
 

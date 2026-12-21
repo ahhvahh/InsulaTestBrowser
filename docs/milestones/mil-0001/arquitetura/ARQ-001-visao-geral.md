@@ -24,7 +24,7 @@ Isolar cada navegação Chromium em um contêiner Podman Rootless separado, coma
 | Componente | Responsabilidade | Local |
 | --- | --- | --- |
 | Executor Starlark supervisionado | Interpreta scripts de navegação gerados por LLM, em processo auxiliar com limites e somente a API permitida | Host, processo restrito |
-| Serviço InsulaTestBrowser (Go) | Carregar configuração, orquestrar sessões, validar operações, aplicar políticas e recuperar execuções | Host, usuário sem privilégios |
+| Serviço thalamus-web-mcp (Go) | Carregar configuração, orquestrar sessões, validar operações, aplicar políticas e recuperar execuções | Host, usuário sem privilégios |
 | Arquivo `config.yaml` | Definir SQLite, acesso, credenciais por referência e perfis de imagem/preparação | Pasta do executável ou pasta indicada por argumento, host |
 | API Podman | Criar, inspecionar, parar e excluir contêineres; preparar imagens OCI | Socket Unix rootless, host |
 | Contêiner por sessão | Executar Chromium e um mecanismo de controle de navegação | Contêiner descartável |
@@ -54,7 +54,7 @@ O serviço poderá executar arquivos Starlark `.star` que chamam os módulos `br
 ## Limites e interfaces
 
 - O serviço controla Podman pelo socket Unix do usuário dedicado. Não expõe seu socket aos contêineres.
-- A interface externa do InsulaTestBrowser será local, preferencialmente UDS; o formato de mensagens e a CLI ainda serão definidos.
+- A interface externa do thalamus-web-mcp será local, preferencialmente UDS; o formato de mensagens e a CLI ainda serão definidos.
 - O transporte do comando de navegação até Chromium (CDP por pipe, agente interno ou outro meio sem porta pública de depuração) permanece **não verificado** e precisa de protótipo.
 - Acesso a sites depende de política de saída de rede. O contêiner não recebe acesso irrestrito a redes privadas/host por padrão.
 - O SQLite é banco de metadados, não local de armazenamento de cookies, credenciais ou dados de páginas.
