@@ -1,3 +1,4 @@
+mod mcp;
 mod auth;
 
 use anyhow::{anyhow, bail, Context, Result};
@@ -77,6 +78,7 @@ fn list(db:&Connection,site:&str)->Result<serde_json::Value>{
 }
 fn main()->Result<()>{
     let args:Vec<String>=std::env::args().collect();
+    if args.get(1).map(String::as_str)==Some("mcp") { return mcp::serve(); }
     let (mut db,key)=open()?;
     match args.get(1).map(String::as_str){
         Some("credential-register") => { let code=Zeroizing::new(rpassword::prompt_password("Registration code: ")?); register(&mut db,&key,&code)?; },
