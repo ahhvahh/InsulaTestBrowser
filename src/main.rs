@@ -1,3 +1,5 @@
+mod auth;
+
 use anyhow::{anyhow, bail, Context, Result};
 use aes_gcm::{aead::{Aead, Payload}, Aes256Gcm, KeyInit, Nonce};
 use rand::{rngs::OsRng, RngCore};
@@ -54,11 +56,12 @@ fn register(db:&mut Connection,key:&[u8],code:&str)->Result<()>{
         serde_json::to_writer(&mut *values,&(&field.name,&*value))?;
         values.push(b'\n');
     }
-    let id=hex::encode(random(16));
+    let id=uuid::Uuid::now_v7().to_string();
     let nonce=random(12);
     let aad=serde_json::to_vec(&(&id,&name,&site,&fields))?;
     let cipher=Aes256Gcm::new_from_slice(key).map_err(|_|anyhow!("invalid key"))?;
     let encrypted=cipher.encrypt(Nonce::from_slice(&nonce),Payload{msg:&values,aad:&aad}).map_err(|_|anyhow!("encryption failed"))?;
+    if tx.query_row("SELECT expires FROM pending WHERE code=?1",params![digest(code)],|r|r.get::<_,i64>(0))? < now()? { bail!("registration expired"); }
     tx.execute("INSERT INTO credentials VALUES (?1,?2,?3,?4,?5,?6)",params![id,name,site,fields,nonce,encrypted])?;
     tx.execute("DELETE FROM pending WHERE code=?1",params![digest(code)])?;
     tx.commit()?;
@@ -66,9 +69,11 @@ fn register(db:&mut Connection,key:&[u8],code:&str)->Result<()>{
     Ok(())
 }
 fn list(db:&Connection,site:&str)->Result<serde_json::Value>{
-    let mut stmt=db.prepare("SELECT id,name FROM credentials WHERE origin=?1 ORDER BY name")?;
-    let rows=stmt.query_map(params![origin(site)?],|r|Ok(serde_json::json!({"id":r.get::<_,String>(0)?,"name":r.get::<_,String>(1)?})))?.collect::<rusqlite::Result<Vec<_>>>()?;
-    Ok(serde_json::json!({"credentials":rows}))
+    let mut stmt=db.prepare("SELECT id,name,fields FROM credentials WHERE origin=?1 ORDER BY name")?;
+    let rows=stmt.query_map(params![origin(site)?],|r|Ok((r.get::<_,String>(0)?,r.get::<_,String>(1)?,r.get::<_,String>(2)?)))?;
+    let mut credentials=Vec::new();
+    for row in rows { let (id,name,fields)=row?; let specs:Vec<Field>=serde_json::from_str(&fields)?; credentials.push(serde_json::json!({"id":id,"name":name,"fields":specs.into_iter().map(|f|f.name).collect::<Vec<_>>() })); }
+    Ok(serde_json::json!({"credentials":credentials}))
 }
 fn main()->Result<()>{
     let args:Vec<String>=std::env::args().collect();
