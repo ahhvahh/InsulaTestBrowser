@@ -1,4 +1,4 @@
-# Testes Starlark — InsulaTestBrowser
+# Testes Starlark — thalamus-web-mcp
 
 Os scripts em scripts/ cobrem 4 cenários: página sem lista, lista paginada, pesquisa Google e pesquisa YouTube com filtro de vídeos.
 
