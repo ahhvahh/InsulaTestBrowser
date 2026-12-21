@@ -44,3 +44,8 @@ O [inventário da milestone](milestones/mil-0001.md) cataloga os documentos e ba
 ## Convenções
 
 Implementado exige evidência de código; proposto indica desenho; não verificado indica lacuna. DEVE/NÃO DEVE/RECOMENDA-SE/PODE são convenções internas inspiradas nas RFC 2119/8174. A marca 2.0 não equivale a implementação ou certificação ISO. Os originais fora da milestone são bases legadas preservadas, não a nova arquitetura publicada.
+
+## Interface MCP proposta
+
+- [Catálogo de 41 ferramentas](milestones/mil-0001/interfaces/mcp/MCP-tools.md)
+- [Contratos de extração e contexto](milestones/mil-0001/interfaces/mcp/MCP-extracao.md)
