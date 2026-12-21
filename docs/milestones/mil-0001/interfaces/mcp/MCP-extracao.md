@@ -1,248 +1,286 @@
-# Contratos propostos de extração e contexto
+# Contratos de navegação orientada a objetos, extração e contexto
 
-Estado: proposta; exemplos ilustrativos, não schemas normativos. Entradas são parâmetros JSON Schema; saídas de dados para LLM usam TDL textual em content do tipo text. structuredContent é opcional; se outputSchema for declarado, deve corresponder ao structuredContent. Erros de execução usam isError e código estável; erros de protocolo seguem MCP. Toda operação exige autorização da sessão e dos artefatos. Limites impostos pelo servidor prevalecem. Cursores opacos, vinculados à consulta e snapshot; resultados truncados devem indicar continuação quando disponível. Metadados de origem (URL, instante, snapshot) acompanham conteúdo coletado. Tokens são estimativas salvo tokenizer explicitamente identificado. Não retornar senhas, cookies ou valores sensíveis de formulários. Downloads passam pela política de rede inclusive redirects, tamanho e tipo; artefatos não expõem caminhos locais. IDs ilustrativos.
+Padrão aprovado de comunicação: [DSL baseada em YAML](DSL.md). Exemplos ilustrativos; implementação pendente. Autorização por sessão e objeto, limites do servidor, cursores opacos vinculados a consulta e snapshot, origem e instante de coleta quando aplicável. Não expor credenciais. Downloads respeitam política de rede, redirects e limites. IDs ilustrativos.
 
-## web_extract
-
-Entrada:
-
-```json
-{
-  "session_id": "s1",
-  "selector": "main",
-  "format": "markdown",
-  "max_tokens": 1000
-}
-```
-
-Saída TDL:
-
-```text
-@tdl 0.1
-@page session=s1
-text "# Produto"
-@stats estimated_tokens=4 truncated=false
-@end
-```
-
-## web_links
+## web_navigate
 
 Entrada:
 
-```json
-{
-  "session_id": "s1",
-  "selector": "main",
-  "limit": 20
-}
+```yaml
+session: s1
+url: https://example.com
 ```
 
-Saída TDL:
+Saída:
 
-```text
-@tdl 0.1
-@links session=s1
-link l1 "Detalhes" "https://example.com/item"
-@cursor null
-@end
+```yaml
+status: ok
+page: p1
+objects: {form: 1}
 ```
 
-## web_tables
+## web_search
 
 Entrada:
 
-```json
-{
-  "session_id": "s1",
-  "selector": "table",
-  "limit": 20
-}
+```yaml
+session: s1
+search:
+  type: form
 ```
 
-Saída TDL:
+Saída:
 
-```text
-@tdl 0.1
-@table t1
-columns "Produto" | "Preço"
-row "A" | "10"
-@cursor null
-@end
+```yaml
+count: 1
+forms:
+  - [f1, Pesquisa]
 ```
 
-## web_forms
+## web_read
 
 Entrada:
 
-```json
-{
-  "session_id": "s1",
-  "limit": 10
-}
+```yaml
+session: s1
+read: f1
 ```
 
-Saída TDL:
+Saída:
 
-```text
-@tdl 0.1
-@form f1
-input e1 type=search name="q" required=false
-@cursor null
-@end
+```yaml
+form: f1
+children:
+  - [e1, input, Produto]
+  - [e2, combo, Categoria]
+  - [e3, button, Pesquisar]
+```
+
+## web_read
+
+Entrada:
+
+```yaml
+session: s1
+read: e2
+```
+
+Saída:
+
+```yaml
+combo: e2
+selected: all
+options:
+  all: Todas
+  it: Informática
+  el: Eletrônicos
+```
+
+## web_update
+
+Entrada:
+
+```yaml
+session: s1
+update:
+  e1: Notebook
+  e2: it
+```
+
+Saída:
+
+```yaml
+status: ok
+updated:
+  e1: Notebook
+  e2: it
+```
+
+## web_update
+
+Entrada:
+
+```yaml
+session: s1
+update:
+  e2: abc
+```
+
+Saída:
+
+```yaml
+status: error
+code: OPTION_NOT_FOUND
+id: e2
+requested: abc
+available: [all, it, el]
+```
+
+## web_action
+
+Entrada:
+
+```yaml
+session: s1
+action:
+  click: e3
+```
+
+Saída:
+
+```yaml
+status: ok
+created:
+  - [t1, table, Resultados]
+```
+
+## web_read
+
+Entrada:
+
+```yaml
+session: s1
+read: t1
+limit: 10
+```
+
+Saída:
+
+```yaml
+id: t1
+columns: [Produto, Preço]
+rows:
+  - [Notebook, 2100]
+currency: BRL
+cursor: null
 ```
 
 ## web_screenshot
 
 Entrada:
 
-```json
-{
-  "session_id": "s1",
-  "full_page": false
-}
+```yaml
+session: s1
+full_page: false
 ```
 
-Saída TDL:
+Saída:
 
-```text
-@tdl 0.1
-@artifact a1
-type "image/png"
-size 1280x720
-@end
+```yaml
+artifact_id: a1
+mime_type: image/png
+width: 1280
+height: 720
 ```
 
 ## web_download
 
 Entrada:
 
-```json
-{
-  "session_id": "s1",
-  "url": "https://example.com/file.pdf",
-  "max_bytes": 10485760
-}
+```yaml
+session: s1
+url: https://example.com/file.pdf
+max_bytes: 10485760
 ```
 
-Saída TDL:
+Saída:
 
-```text
-@tdl 0.1
-@artifact a2
-type "application/pdf"
-bytes 2048
-@end
+```yaml
+artifact_id: a2
+mime_type: application/pdf
+size_bytes: 2048
 ```
 
 ## context_extract
 
 Entrada:
 
-```json
-{
-  "session_id": "s1",
-  "query": "preço",
-  "max_tokens": 500
-}
+```yaml
+session: s1
+query: preço
+max_tokens: 500
 ```
 
-Saída TDL:
+Saída:
 
-```text
-@tdl 0.1
-@context query="preço"
-text "Produto A: 10"
-@stats estimated_tokens=6 truncated=false
-@end
+```yaml
+text: 'Produto A: 10'
+estimated_tokens: 6
+truncated: false
 ```
 
 ## context_compress
 
 Entrada:
 
-```json
-{
-  "session_id": "s1",
-  "artifact_id": "a3",
-  "max_tokens": 500
-}
+```yaml
+session: s1
+artifact_id: a3
+max_tokens: 500
 ```
 
-Saída TDL:
+Saída:
 
-```text
-@tdl 0.1
-@context source=a3
-text "Produto A: 10"
-@stats estimated_tokens=6 truncated=false
-@end
+```yaml
+text: 'Produto A: 10'
+estimated_tokens: 6
+truncated: false
 ```
 
 ## context_search
 
 Entrada:
 
-```json
-{
-  "session_id": "s1",
-  "query": "produto",
-  "limit": 10
-}
+```yaml
+session: s1
+query: produto
+limit: 10
 ```
 
-Saída TDL:
+Saída:
 
-```text
-@tdl 0.1
-@search
-match source=a3 "Produto A"
-@cursor null
-@end
+```yaml
+items:
+  - {source_id: a3, text: Produto A}
+cursor: null
 ```
 
 ## context_diff
 
 Entrada:
 
-```json
-{
-  "session_id": "s1",
-  "base_artifact_id": "a3",
-  "target_artifact_id": "a4",
-  "max_tokens": 500
-}
+```yaml
+session: s1
+base_artifact_id: a3
+target_artifact_id: a4
+max_tokens: 500
 ```
 
-Saída TDL:
+Saída:
 
-```text
-@tdl 0.1
-@diff base=a3 target=a4
-- "10"
-+ "12"
-@stats truncated=false
-@end
+```yaml
+changes:
+  - {before: '10', after: '12'}
+truncated: false
 ```
 
 ## context_stats
 
 Entrada:
 
-```json
-{
-  "session_id": "s1",
-  "artifact_id": "a3"
-}
+```yaml
+session: s1
+artifact_id: a3
 ```
 
-Saída TDL:
+Saída:
 
-```text
-@tdl 0.1
-@stats source=a3 bytes=1200 estimated_tokens=300 tokenizer=heuristic
-@end
+```yaml
+bytes: 1200
+estimated_tokens: 300
+tokenizer: heuristic
 ```
 
-## Pipeline
+## Comportamento
 
-DOM renderizado → limpeza estrutural → segmentação → deduplicação → seleção por relevância → orçamento de tokens → serialização TDL. Preservar fontes, valores e unidades; não inventar conteúdo. Screenshots e downloads retornam referências, não bytes por padrão. A leitura posterior usa read_artifact com limites. Testes de fidelidade e economia de tokens pendentes.
+DOM e árvore de acessibilidade alimentam registro de objetos. IDs opacos vinculados à sessão e documento; validar existência e estado antes de agir, rejeitar IDs obsoletos. Search retorna referências; read identifica tipo e expande sob demanda, inclusive opções de combos dinâmicos com paginação. Tuplas de filhos: [id, type, label]. Update valida opções e confirma valores efetivamente aceitos; lote não é transação, reportar falhas parciais. Action verifica ações disponíveis e retorna alterações observadas, sem presumir sucesso de efeitos remotos. Conteúdo textual é objeto pesquisável e legível. Capturas e downloads retornam referências autorizadas. Preservar fontes, valores e unidades; não inventar conteúdo.

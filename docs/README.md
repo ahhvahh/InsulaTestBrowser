@@ -47,7 +47,7 @@ Implementado exige evidência de código; proposto indica desenho; não verifica
 
 ## Interface MCP proposta
 
-- [Catálogo de 41 ferramentas](milestones/mil-0001/interfaces/mcp/MCP-tools.md)
+- [Catálogo de 35 ferramentas candidatas](milestones/mil-0001/interfaces/mcp/MCP-tools.md)
 - [Contratos de extração e contexto](milestones/mil-0001/interfaces/mcp/MCP-extracao.md)
 
-- [TDL — formato padrão de entrega à LLM](milestones/mil-0001/interfaces/mcp/TDL.md)
+- [DSL — padrão bidirecional de comunicação](milestones/mil-0001/interfaces/mcp/DSL.md)

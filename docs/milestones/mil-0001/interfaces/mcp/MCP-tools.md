@@ -1,6 +1,6 @@
 # Catálogo proposto de ferramentas MCP
 
-Estado: proposta, não implementado. 41 ferramentas candidatas. MCP é adaptador de entrada; operações passam pelo core Go e portas existentes. Docker é adaptador candidato; decisão Podman Rootless vigente não é revogada. Contratos Starlark e UDS existentes permanecem independentes.
+Estado: proposta, não implementado. 35 ferramentas candidatas após consolidação. MCP é adaptador de entrada; operações passam pelo core Go e portas existentes. Docker é adaptador candidato; decisão Podman Rootless vigente não é revogada. Contratos Starlark e UDS existentes permanecem independentes.
 
 ## Sessões
 
@@ -27,21 +27,15 @@ Estado: proposta, não implementado. 41 ferramentas candidatas. MCP é adaptador
 | Tool | Responsabilidade |
 | --- | --- |
 | `web_navigate` | Navegar URL |
-| `web_back` | Voltar |
-| `web_forward` | Avançar |
-| `web_reload` | Recarregar |
-| `web_inspect` | Inspecionar elementos |
-| `web_interact` | Interagir com elementos |
-| `web_wait` | Aguardar condição |
+| `web_search` | Localizar objetos por tipo, label, conteúdo e escopo |
+| `web_read` | Ler propriedades, filhos e opções sob demanda |
+| `web_update` | Alterar valores individuais ou em lote |
+| `web_action` | Executar ações compatíveis, inclusive histórico e espera |
 
-## Extração
+## Capturas e downloads
 
 | Tool | Responsabilidade |
 | --- | --- |
-| `web_extract` | Extrair conteúdo |
-| `web_links` | Listar links |
-| `web_tables` | Extrair tabelas |
-| `web_forms` | Inspecionar formulários |
 | `web_screenshot` | Capturar imagem |
 | `web_download` | Baixar arquivo |
 
@@ -117,6 +111,6 @@ Referências: [MCP Tools](https://modelcontextprotocol.io/specification/latest/s
 
 [Contratos de extração](MCP-extracao.md).
 
-## Formato de entrega
+## Comunicação
 
-TDL é o padrão de representação de dados destinados à LLM; JSON-RPC permanece no transporte MCP. Consulte [TDL](TDL.md). As ferramentas de extração e contexto usam TDL; demais respostas de dados devem migrar conforme contratos específicos. Starlark permanece linguagem de execução.
+DSL declarativa baseada em YAML para entrada e saída de todas as ferramentas MCP. Consulte [DSL](DSL.md). As cinco ferramentas genéricas substituem web_back, web_forward, web_reload, web_inspect, web_interact, web_wait, web_extract, web_links, web_tables e web_forms na interface proposta; capacidades internas e contratos Starlark/UDS não são removidos. Capturas, downloads, contexto, sessões e demais grupos permanecem. Contratos específicos dos demais grupos ainda precisam ser detalhados.
