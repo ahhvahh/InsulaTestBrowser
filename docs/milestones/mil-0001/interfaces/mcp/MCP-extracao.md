@@ -1,6 +1,6 @@
 # Contratos propostos de extração e contexto
 
-Estado: proposta; exemplos ilustrativos, não schemas normativos. Entradas e saídas abaixo representam payloads de aplicação; MCP deve publicar inputSchema e outputSchema JSON Schema e retornar structuredContent compatível. Erros de execução usam isError e código estável; erros de protocolo seguem MCP. Toda operação exige autorização da sessão e dos artefatos. Limites impostos pelo servidor prevalecem. Cursores opacos, vinculados à consulta e snapshot; resultados truncados devem indicar continuação quando disponível. Metadados de origem (URL, instante, snapshot) acompanham conteúdo coletado. Tokens são estimativas salvo tokenizer explicitamente identificado. Não retornar senhas, cookies ou valores sensíveis de formulários. Downloads passam pela política de rede inclusive redirects, tamanho e tipo; artefatos não expõem caminhos locais. IDs ilustrativos.
+Estado: proposta; exemplos ilustrativos, não schemas normativos. Entradas são parâmetros JSON Schema; saídas de dados para LLM usam TDL textual em content do tipo text. structuredContent é opcional; se outputSchema for declarado, deve corresponder ao structuredContent. Erros de execução usam isError e código estável; erros de protocolo seguem MCP. Toda operação exige autorização da sessão e dos artefatos. Limites impostos pelo servidor prevalecem. Cursores opacos, vinculados à consulta e snapshot; resultados truncados devem indicar continuação quando disponível. Metadados de origem (URL, instante, snapshot) acompanham conteúdo coletado. Tokens são estimativas salvo tokenizer explicitamente identificado. Não retornar senhas, cookies ou valores sensíveis de formulários. Downloads passam pela política de rede inclusive redirects, tamanho e tipo; artefatos não expõem caminhos locais. IDs ilustrativos.
 
 ## web_extract
 
@@ -15,14 +15,14 @@ Entrada:
 }
 ```
 
-Saída:
+Saída TDL:
 
-```json
-{
-  "text": "# Produto",
-  "estimated_tokens": 4,
-  "truncated": false
-}
+```text
+@tdl 0.1
+@page session=s1
+text "# Produto"
+@stats estimated_tokens=4 truncated=false
+@end
 ```
 
 ## web_links
@@ -37,18 +37,14 @@ Entrada:
 }
 ```
 
-Saída:
+Saída TDL:
 
-```json
-{
-  "items": [
-    {
-      "text": "Detalhes",
-      "url": "https://example.com/item"
-    }
-  ],
-  "next_cursor": null
-}
+```text
+@tdl 0.1
+@links session=s1
+link l1 "Detalhes" "https://example.com/item"
+@cursor null
+@end
 ```
 
 ## web_tables
@@ -63,26 +59,15 @@ Entrada:
 }
 ```
 
-Saída:
+Saída TDL:
 
-```json
-{
-  "tables": [
-    {
-      "headers": [
-        "Produto",
-        "Preço"
-      ],
-      "rows": [
-        [
-          "A",
-          "10"
-        ]
-      ]
-    }
-  ],
-  "next_cursor": null
-}
+```text
+@tdl 0.1
+@table t1
+columns "Produto" | "Preço"
+row "A" | "10"
+@cursor null
+@end
 ```
 
 ## web_forms
@@ -96,25 +81,14 @@ Entrada:
 }
 ```
 
-Saída:
+Saída TDL:
 
-```json
-{
-  "forms": [
-    {
-      "element_id": "f1",
-      "fields": [
-        {
-          "element_id": "e1",
-          "name": "q",
-          "type": "search",
-          "required": false
-        }
-      ]
-    }
-  ],
-  "next_cursor": null
-}
+```text
+@tdl 0.1
+@form f1
+input e1 type=search name="q" required=false
+@cursor null
+@end
 ```
 
 ## web_screenshot
@@ -128,15 +102,14 @@ Entrada:
 }
 ```
 
-Saída:
+Saída TDL:
 
-```json
-{
-  "artifact_id": "a1",
-  "mime_type": "image/png",
-  "width": 1280,
-  "height": 720
-}
+```text
+@tdl 0.1
+@artifact a1
+type "image/png"
+size 1280x720
+@end
 ```
 
 ## web_download
@@ -151,14 +124,14 @@ Entrada:
 }
 ```
 
-Saída:
+Saída TDL:
 
-```json
-{
-  "artifact_id": "a2",
-  "mime_type": "application/pdf",
-  "size_bytes": 2048
-}
+```text
+@tdl 0.1
+@artifact a2
+type "application/pdf"
+bytes 2048
+@end
 ```
 
 ## context_extract
@@ -173,14 +146,14 @@ Entrada:
 }
 ```
 
-Saída:
+Saída TDL:
 
-```json
-{
-  "text": "Produto A: 10",
-  "estimated_tokens": 6,
-  "truncated": false
-}
+```text
+@tdl 0.1
+@context query="preço"
+text "Produto A: 10"
+@stats estimated_tokens=6 truncated=false
+@end
 ```
 
 ## context_compress
@@ -195,14 +168,14 @@ Entrada:
 }
 ```
 
-Saída:
+Saída TDL:
 
-```json
-{
-  "text": "Produto A: 10",
-  "estimated_tokens": 6,
-  "truncated": false
-}
+```text
+@tdl 0.1
+@context source=a3
+text "Produto A: 10"
+@stats estimated_tokens=6 truncated=false
+@end
 ```
 
 ## context_search
@@ -217,18 +190,14 @@ Entrada:
 }
 ```
 
-Saída:
+Saída TDL:
 
-```json
-{
-  "items": [
-    {
-      "text": "Produto A",
-      "source_id": "a3"
-    }
-  ],
-  "next_cursor": null
-}
+```text
+@tdl 0.1
+@search
+match source=a3 "Produto A"
+@cursor null
+@end
 ```
 
 ## context_diff
@@ -244,19 +213,15 @@ Entrada:
 }
 ```
 
-Saída:
+Saída TDL:
 
-```json
-{
-  "changes": [
-    {
-      "type": "replace",
-      "before": "10",
-      "after": "12"
-    }
-  ],
-  "truncated": false
-}
+```text
+@tdl 0.1
+@diff base=a3 target=a4
+- "10"
++ "12"
+@stats truncated=false
+@end
 ```
 
 ## context_stats
@@ -270,16 +235,14 @@ Entrada:
 }
 ```
 
-Saída:
+Saída TDL:
 
-```json
-{
-  "bytes": 1200,
-  "estimated_tokens": 300,
-  "tokenizer": "heuristic"
-}
+```text
+@tdl 0.1
+@stats source=a3 bytes=1200 estimated_tokens=300 tokenizer=heuristic
+@end
 ```
 
 ## Pipeline
 
-DOM renderizado → limpeza estrutural → segmentação → deduplicação → seleção por relevância → orçamento de tokens → serialização. Preservar fontes, valores e unidades; não inventar conteúdo. Screenshots e downloads retornam referências, não bytes por padrão. A leitura posterior usa read_artifact com limites. Testes de fidelidade e economia de tokens pendentes.
+DOM renderizado → limpeza estrutural → segmentação → deduplicação → seleção por relevância → orçamento de tokens → serialização TDL. Preservar fontes, valores e unidades; não inventar conteúdo. Screenshots e downloads retornam referências, não bytes por padrão. A leitura posterior usa read_artifact com limites. Testes de fidelidade e economia de tokens pendentes.

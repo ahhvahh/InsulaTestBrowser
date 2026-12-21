@@ -116,3 +116,7 @@ Autorização por sessão, limites de CPU/RAM/rede, proteção de credenciais, b
 Referências: [MCP Tools](https://modelcontextprotocol.io/specification/latest/server/tools), [Docker Engine](https://docs.docker.com/reference/api/engine/), [CDP](https://chromedevtools.github.io/devtools-protocol/).
 
 [Contratos de extração](MCP-extracao.md).
+
+## Formato de entrega
+
+TDL é o padrão de representação de dados destinados à LLM; JSON-RPC permanece no transporte MCP. Consulte [TDL](TDL.md). As ferramentas de extração e contexto usam TDL; demais respostas de dados devem migrar conforme contratos específicos. Starlark permanece linguagem de execução.

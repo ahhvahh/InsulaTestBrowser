@@ -49,3 +49,5 @@ Implementado exige evidência de código; proposto indica desenho; não verifica
 
 - [Catálogo de 41 ferramentas](milestones/mil-0001/interfaces/mcp/MCP-tools.md)
 - [Contratos de extração e contexto](milestones/mil-0001/interfaces/mcp/MCP-extracao.md)
+
+- [TDL — formato padrão de entrega à LLM](milestones/mil-0001/interfaces/mcp/TDL.md)
