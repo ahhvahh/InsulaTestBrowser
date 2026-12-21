@@ -284,3 +284,7 @@ tokenizer: heuristic
 ## Comportamento
 
 DOM e árvore de acessibilidade alimentam registro de objetos. IDs opacos vinculados à sessão e documento; validar existência e estado antes de agir, rejeitar IDs obsoletos. Search retorna referências; read identifica tipo e expande sob demanda, inclusive opções de combos dinâmicos com paginação. Tuplas de filhos: [id, type, label]. Update valida opções e confirma valores efetivamente aceitos; lote não é transação, reportar falhas parciais. Action verifica ações disponíveis e retorna alterações observadas, sem presumir sucesso de efeitos remotos. Conteúdo textual é objeto pesquisável e legível. Capturas e downloads retornam referências autorizadas. Preservar fontes, valores e unidades; não inventar conteúdo.
+
+## Interação avançada
+
+Os contratos de ações, JavaScript, coordenadas e imagens estão em [MCP-interacao.md](MCP-interacao.md). O parâmetro legado full_page de web_screenshot equivale a mode: full_page (true) ou viewport (false); não combinar ambos.

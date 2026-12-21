@@ -47,7 +47,9 @@ Implementado exige evidência de código; proposto indica desenho; não verifica
 
 ## Interface MCP proposta
 
-- [Catálogo de 35 ferramentas candidatas](milestones/mil-0001/interfaces/mcp/MCP-tools.md)
+- [Catálogo de 36 ferramentas candidatas](milestones/mil-0001/interfaces/mcp/MCP-tools.md)
 - [Contratos de extração e contexto](milestones/mil-0001/interfaces/mcp/MCP-extracao.md)
 
 - [DSL — padrão bidirecional de comunicação](milestones/mil-0001/interfaces/mcp/DSL.md)
+
+- [Interação avançada e captura visual](milestones/mil-0001/interfaces/mcp/MCP-interacao.md)

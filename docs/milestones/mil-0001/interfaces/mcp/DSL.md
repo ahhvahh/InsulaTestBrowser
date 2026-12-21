@@ -17,3 +17,7 @@ LLM → MCP → parser YAML → validação → core Go → gerenciador de objet
 Operações: web_navigate, web_search, web_read, web_update, web_action. Carregamento sob demanda, reconhecimento por DOM e acessibilidade, retorno de alterações observadas. Exemplos em [MCP-extracao.md](MCP-extracao.md). Demais ferramentas usam o mesmo padrão, contratos detalhados pendentes.
 
 Referências: https://yaml.org/spec/1.2.2/ e https://modelcontextprotocol.io/specification/latest/server/tools . Implementação, escolha da biblioteca e testes ainda pendentes.
+
+## Conteúdo visual
+
+web_screenshot retorna metadados YAML e, quando solicitado e autorizado, bloco MCP image nativo com MIME e dados base64 no envelope de transporte, nunca dentro do YAML. Referências de artefatos continuam disponíveis. Ver [MCP-interacao.md](MCP-interacao.md).

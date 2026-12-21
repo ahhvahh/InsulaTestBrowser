@@ -1,6 +1,6 @@
 # Catálogo proposto de ferramentas MCP
 
-Estado: proposta, não implementado. 35 ferramentas candidatas após consolidação. MCP é adaptador de entrada; operações passam pelo core Go e portas existentes. Docker é adaptador candidato; decisão Podman Rootless vigente não é revogada. Contratos Starlark e UDS existentes permanecem independentes.
+Estado: proposta, não implementado. 36 ferramentas candidatas após consolidação. MCP é adaptador de entrada; operações passam pelo core Go e portas existentes. Docker é adaptador candidato; decisão Podman Rootless vigente não é revogada. Contratos Starlark e UDS existentes permanecem independentes.
 
 ## Sessões
 
@@ -30,13 +30,14 @@ Estado: proposta, não implementado. 35 ferramentas candidatas após consolidaç
 | `web_search` | Localizar objetos por tipo, label, conteúdo e escopo |
 | `web_read` | Ler propriedades, filhos e opções sob demanda |
 | `web_update` | Alterar valores individuais ou em lote |
-| `web_action` | Executar ações compatíveis, inclusive histórico e espera |
+| `web_action` | Executar ações, mouse, teclado, histórico e espera |
+| `web_execute` | Invocar JavaScript autorizado na página |
 
 ## Capturas e downloads
 
 | Tool | Responsabilidade |
 | --- | --- |
-| `web_screenshot` | Capturar imagem |
+| `web_screenshot` | Capturar página, viewport, objeto ou região |
 | `web_download` | Baixar arquivo |
 
 ## Tráfego
@@ -114,3 +115,5 @@ Referências: [MCP Tools](https://modelcontextprotocol.io/specification/latest/s
 ## Comunicação
 
 DSL declarativa baseada em YAML para entrada e saída de todas as ferramentas MCP. Consulte [DSL](DSL.md). As cinco ferramentas genéricas substituem web_back, web_forward, web_reload, web_inspect, web_interact, web_wait, web_extract, web_links, web_tables e web_forms na interface proposta; capacidades internas e contratos Starlark/UDS não são removidos. Capturas, downloads, contexto, sessões e demais grupos permanecem. Contratos específicos dos demais grupos ainda precisam ser detalhados.
+
+[Interação avançada e captura visual](MCP-interacao.md).
