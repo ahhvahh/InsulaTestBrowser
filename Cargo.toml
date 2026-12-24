@@ -18,3 +18,5 @@ zeroize = { version = "1", features = ["serde"] }
 url = "2"
 
 uuid = { version = "1", features = ["v7"] }
+fs2 = "0.4"
+ctrlc = "3"
